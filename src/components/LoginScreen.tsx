@@ -183,10 +183,25 @@ export default function LoginScreen() {
                   <motion.div
                     initial={{ opacity: 0, y: -10 }}
                     animate={{ opacity: 1, y: 0 }}
-                    className="flex items-center gap-3 text-red-600 text-sm bg-red-50 border border-red-100 p-4 rounded-xl"
+                    className="flex flex-col gap-2 text-red-600 text-sm bg-red-50 border border-red-100 p-4 rounded-xl text-left"
                   >
-                    <AlertCircle size={18} className="shrink-0" />
-                    {error}
+                    <div className="flex items-center gap-3">
+                      <AlertCircle size={18} className="shrink-0 animate-bounce" />
+                      <span>{error}</span>
+                    </div>
+                    {error.includes('Matrícula não encontrada') && (
+                      <div className="mt-1 pl-7 text-xs text-red-500">
+                        <span>Não tem acesso? </span>
+                        <a
+                          href="https://api.whatsapp.com/send/?phone=553497808748&text=Ol%C3%A1+Renato,+sou+funcion%C3%A1rio(a)+da+escola+Professor+Luizmar+Antônio+dos+Santos+e+estou+precisando+de+ajuda+com+o+Sistema+de+Informa%C3%A7%C3%B5es&type=phone_number&app_absent=0"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="font-semibold underline underline-offset-2 hover:text-red-700 transition-colors"
+                        >
+                          Clique aqui para solicitar ajuda
+                        </a>
+                      </div>
+                    )}
                   </motion.div>
                 )}
 
