@@ -24,7 +24,10 @@ export default function LoginScreen() {
       const response = await fetch(csvUrl);
       
       if (!response.ok) {
-        throw new Error('Falha ao acessar a planilha de dados');
+        if (response.status === 401 || response.status === 403) {
+          throw new Error('A planilha está privada. Mude o Compartilhamento no Google Sheets para "Qualquer pessoa com o link".');
+        }
+        throw new Error('Falha ao acessar a planilha de dados. Verifique a planilha.');
       }
 
       const csvText = await response.text();
@@ -54,9 +57,9 @@ export default function LoginScreen() {
         // Clear invalid matricula from storage if it was there
         localStorage.removeItem('userMatricula');
       }
-    } catch (err) {
+    } catch (err: any) {
       console.error(err);
-      setError('Erro de conexão. Verifique sua internet.');
+      setError(err.message || 'Erro de conexão. Verifique sua internet.');
     } finally {
       setLoading(false);
     }
@@ -88,7 +91,7 @@ export default function LoginScreen() {
           <div className="mb-6">
             <img src="https://i.ibb.co/Jw4kFsvH/sis-e.png" alt="Logo" className="w-24 h-24 mx-auto object-contain" />
           </div>
-          <h1 className="text-3xl font-bold text-slate-900 mb-2 tracking-tight">e-Escolar</h1>
+          <h1 className="text-3xl font-bold text-slate-900 mb-2 tracking-tight">Sistema e-Escolar</h1>
           <p className="text-slate-500 text-sm">Digite sua matrícula para continuar</p>
         </div>
 
@@ -207,6 +210,18 @@ export default function LoginScreen() {
                     )}
                   </span>
                 </button>
+
+                <div className="text-center pt-2">
+                  <span className="text-sm text-slate-500">Não tem acesso? </span>
+                  <a
+                    href="https://api.whatsapp.com/send/?phone=553497808748&text=Ol%C3%A1+Renato,+sou+funcion%C3%A1rio(a)+da+escola+Professor+Luizmar+Antônio+dos+Santos+e+estou+precisando+de+ajuda+com+o+Sistema+de+Informa%C3%A7%C3%B5es&type=phone_number&app_absent=0"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-sm font-semibold text-indigo-600 hover:text-indigo-800 underline underline-offset-4 transition-colors"
+                  >
+                    Clique aqui
+                  </a>
+                </div>
               </motion.form>
             )}
           </AnimatePresence>

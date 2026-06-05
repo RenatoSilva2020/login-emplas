@@ -16,8 +16,8 @@ export default defineConfig(({mode}) => {
         registerType: 'autoUpdate',
         includeAssets: ['favicon.ico', 'mask-icon.svg'],
         manifest: {
-          name: 'e-Escolar',
-          short_name: 'e-Escolar',
+          name: 'SIS-e',
+          short_name: 'SIS-e',
           description: 'Sistema de autenticação para acesso ao portal do aluno',
           theme_color: '#ffffff',
           background_color: '#ffffff',
